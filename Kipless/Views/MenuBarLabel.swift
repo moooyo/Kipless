@@ -1,10 +1,24 @@
 import SwiftUI
 
+/// Maps the current session state to a template SF Symbol for the menu bar.
+enum MenuBarGlyph {
+    static func symbolName(for session: WakeSession?) -> String {
+        guard let session else { return "bolt.slash" }
+#if !KIPLESS_APP_STORE
+        if session.mode == .closedLid {
+            return "bolt.shield.fill"
+        }
+#endif
+        return "bolt.fill"
+    }
+}
+
 /// The menu bar glyph, plus the countdown when the user asks for one.
 ///
 /// Plain template symbols, so they follow the menu bar's own light/dark
-/// rendering without any custom assets. Awake is a filled bolt, inactive is the
-/// same bolt struck through — the two read differently even at menu bar size.
+/// rendering without any custom assets. Awake is a filled bolt, Closed Lid
+/// uses a shielded bolt, and inactive is a bolt struck through — each reads
+/// distinctly even at menu bar size.
 struct MenuBarLabel: View {
     @Environment(WakeSessionManager.self) private var manager
     @AppStorage(MenuBarCountdownPreference.storageKey)
@@ -24,7 +38,7 @@ struct MenuBarLabel: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            Image(systemName: manager.isActive ? "bolt.fill" : "bolt.slash")
+            Image(systemName: MenuBarGlyph.symbolName(for: manager.session))
                 .accessibilityLabel(
                     manager.isActive
                         ? String(localized: LocalizedStringResource.menuStatusActive)

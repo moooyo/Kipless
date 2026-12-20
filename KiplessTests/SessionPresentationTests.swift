@@ -268,4 +268,28 @@ final class MenuBarCountdownTests: XCTestCase {
         XCTAssertNil(MenuBarCountdown.nextChangeDelay(remainingSeconds: 0))
     }
 
+    func testMenuBarGlyphDistinguishesClosedLidMode() {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+
+        XCTAssertEqual(MenuBarGlyph.symbolName(for: nil), "bolt.slash")
+        XCTAssertEqual(
+            MenuBarGlyph.symbolName(for: WakeSession(mode: .system, startedAt: now, duration: .minutes30)),
+            "bolt.fill"
+        )
+        XCTAssertEqual(
+            MenuBarGlyph.symbolName(for: WakeSession(mode: .display, startedAt: now, duration: .hour1)),
+            "bolt.fill"
+        )
+        XCTAssertEqual(
+            MenuBarGlyph.symbolName(for: WakeSession(mode: .closedLid, startedAt: now, duration: .indefinite)),
+            "bolt.shield.fill"
+        )
+    }
+
+    func testSessionSelectionPreferenceDefaults() {
+        XCTAssertEqual(SessionSelectionPreference.defaultMode, .system)
+        XCTAssertEqual(SessionSelectionPreference.defaultDuration, .minutes30)
+        XCTAssertEqual(SessionSelectionPreference.modeStorageKey, "selectedWakeMode")
+        XCTAssertEqual(SessionSelectionPreference.durationStorageKey, "selectedWakeDuration")
+    }
 }

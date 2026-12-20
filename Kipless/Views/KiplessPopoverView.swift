@@ -519,8 +519,10 @@ struct KiplessPopoverView: View {
     @Environment(WakeSessionManager.self) private var manager
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var mode: WakeMode = .system
-    @State private var duration: WakeDuration = .minutes30
+    @AppStorage(SessionSelectionPreference.modeStorageKey)
+    private var mode: WakeMode = SessionSelectionPreference.defaultMode
+    @AppStorage(SessionSelectionPreference.durationStorageKey)
+    private var duration: WakeDuration = SessionSelectionPreference.defaultDuration
 
     /// The countdown's own clock. It runs only while this popover is on screen
     /// and there is something to count down to, so a Session that keeps the Mac

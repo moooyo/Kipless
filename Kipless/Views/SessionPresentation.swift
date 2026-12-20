@@ -93,6 +93,15 @@ enum MenuBarCountdownPreference {
     static let defaultValue = false
 }
 
+/// Persists the user's last chosen wake mode and duration across launches.
+enum SessionSelectionPreference {
+    static let modeStorageKey = "selectedWakeMode"
+    static let defaultMode: WakeMode = .system
+
+    static let durationStorageKey = "selectedWakeDuration"
+    static let defaultDuration: WakeDuration = .minutes30
+}
+
 /// How fast the ring is allowed to travel.
 enum SessionRingMotion {
     /// The longest a catch-up may take, however long the popover was closed.
